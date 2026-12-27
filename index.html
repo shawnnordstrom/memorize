@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memorize</title>
+<meta name="description" content="Type-the-answer flashcards for Spanish and Portuguese.">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b18" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Memorize">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header class="intro">
+    <h1>Pick some decks, then type them until they stick.</h1>
+  </header>
+  <div class="today">
+    <button id="resume" hidden></button>
+    <button id="review" hidden></button>
+    <button id="trouble" hidden></button>
+  </div>
+  <div id="decks"></div>
+  <div class="dock"><div class="pair">
+    <button id="learn" class="secondary" hidden>Learn first</button>
+    <button id="start" class="primary" disabled>Choose a deck</button>
+  </div></div>
+</main>
+
+<main id="choose" hidden>
+  <div class="bar"><button id="unchoose" class="link">&larr; Decks</button><button id="flip" class="link"></button></div>
+  <h1>Which words do you want to learn?</h1>
+  <div id="words"></div>
+  <div class="dock"><button id="go" class="primary"></button></div>
+</main>
+
+<main id="study" hidden>
+  <div class="bar"><button id="unstudy" class="link">&larr; Decks</button><span id="where"></span></div>
+  <h1>Look these over. Say them out loud.</h1>
+  <div id="batch"></div>
+  <div class="dock"><button id="ready" class="primary">Got it, quiz me</button></div>
+</main>
+
+<main id="quiz" hidden>
+  <div class="bar">
+    <button id="quit" class="link">&larr; Decks</button>
+    <span id="score"></span>
+  </div>
+  <div class="track"><div id="fill"></div></div>
+  <p id="meta" class="meta"></p>
+  <div class="asked"><h2 id="question"></h2><button id="hear" class="hear" type="button"></button></div>
+  <form id="form" autocomplete="off">
+    <input id="answer" aria-label="Your answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <div id="keys" class="keys"></div>
+    <div id="feedback" role="status"></div>
+    <div class="actions">
+      <button id="check" class="primary">Show me</button>
+      <button id="override" type="button" class="link" hidden>I was right</button>
+    </div>
+  </form>
+</main>
+
+<main id="done" hidden>
+  <p class="meta">Finished</p>
+  <h1 id="summary"></h1>
+  <p id="stats"></p>
+  <button id="again" class="primary">Go again</button>
+  <button id="back" class="link">Choose other decks</button>
+</main>
+<script src="decks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
