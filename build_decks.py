@@ -1,6 +1,6 @@
 """Turn the deck CSVs into web/decks.js. Run again after editing a CSV.
 
-The CSVs are only read, never changed. Only Spanish and Portuguese are listed.
+The CSVs are only read, never changed. Only the languages listed below are used.
 """
 import json
 import re
@@ -101,10 +101,14 @@ DECKS = [
         ("Present, core verbs", f"{PT}/verb_conjugations_present_core.csv", ""),
         ("Present, regular", f"{PT}/verb_conjugation_present_regular_patterns.csv", ""),
     ]),
+    ("Korean", "Korean basics", [(n, f"korean/{f}.csv", "") for n, f in (
+        ("First phrases", "first_phrases"), ("First words", "first_words"), ("Numbers", "numbers"),
+        ("People", "people"), ("Food and drink", "food"), ("Places and things", "places_things"),
+        ("Time and questions", "time_place"), ("Verbs", "verbs"))]),
 ]
 
 # Decks where the question is the foreign word, so that side is read aloud. Elsewhere it's the answer.
-SAY_QUESTION = ("Connecting words", "Verb meanings", "Present tense by pattern")
+SAY_QUESTION = ("Connecting words", "Verb meanings", "Present tense by pattern", "Korean basics")
 
 # Answers whose meanings are only separated by spaces in the CSV.
 SPLIT = """
@@ -207,13 +211,19 @@ def card(q, a):
     return [q, " / ".join(p.strip() for p in parts), sorted(accepted), len(parts)]
 
 
+def noted(q, a):
+    """'물 [mul]' is asked as 물; the bracketed part is how to say it, shown with the answer."""
+    m = re.fullmatch(r"(.+?) \[(.+)\]", q)
+    return card(m[1], a) + [m[2]] if m else card(q, a)
+
+
 def main():
     out = []
     for lang, group, decks in DECKS:
         for name, path, hint in decks:
             paths = [path] if isinstance(path, str) else path
             cards = []
-            for c in (card(q, a) for p in paths for q, a in read(p)):
+            for c in (noted(q, a) for p in paths for q, a in read(p)):
                 if c not in cards:
                     cards.append(c)
             assert cards, path

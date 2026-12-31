@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const DECKS = window.DECKS;
-const KEYS = { Spanish: "áéíóúüñ", Portuguese: "áâãàçéêíóôõú" };
+const KEYS = { Spanish: "áéíóúüñ", Portuguese: "áâãàçéêíóôõú", Korean: "" };
 
 // Browser storage can be unavailable (private tabs), so the app must work without it.
 const store = {
@@ -80,7 +80,7 @@ function pile() {
 
 /* ---------- Reading aloud ---------- */
 
-const VOICE = { Spanish: "es-MX", Portuguese: "pt-BR" };
+const VOICE = { Spanish: "es-MX", Portuguese: "pt-BR", Korean: "ko-KR" };
 
 function speak(item) {
   // Drop the notes and hint letters: "esperar v" -> esperar, "feio/a" -> feio
@@ -226,7 +226,7 @@ function choose() {
     box.type = "checkbox";
     box.checked = !memory[item.key];
     box.onchange = countWords;
-    text.append(el("small", "", item.c[1]));
+    text.append(el("small", "", [item.c[4], item.c[1]].filter(Boolean).join(" · ")));
     row.append(box, text);
     item.box = box;
     return row;
@@ -267,7 +267,7 @@ function study() {
   $("where").textContent = `${game.words.length - left + 1}–${game.words.length - game.queue.length} of ${game.words.length}`;
   $("batch").replaceChildren(...game.study.map(item => {
     const row = el("div", "pairing"), text = el("div");
-    text.append(el("b", "", item.c[item.say]), item.c[1 - item.say] + (item.hint ? ` (${item.deck.toLowerCase()})` : ""));
+    text.append(el("b", "", item.c[item.say]), (item.c[4] ? item.c[4] + " · " : "") + item.c[1 - item.say] + (item.hint ? ` (${item.deck.toLowerCase()})` : ""));
     row.append(text, hearButton(el("button"), item));
     return row;
   }));
@@ -396,7 +396,7 @@ function submit() {
   game.wrong++;
   game.missed.push(item);
   $("form").className = "wrong";
-  $("feedback").replaceChildren(result === "accents" ? "Check the accents" : "Not quite", el("b", "", item.c[1]));
+  $("feedback").replaceChildren(result === "accents" ? "Check the accents" : "Not quite", el("b", "", item.c[1]), item.c[4] ? `Say it: ${item.c[4]}` : "");
   $("check").textContent = "Next";
   $("override").hidden = result === "accents" || !value.trim();
   store.set("game", game);
@@ -412,6 +412,7 @@ function markRight(item) {
   else game.done++;
   $("form").className = "right";
   $("feedback").textContent = item.need ? "Correct. One more time next round." : "Correct";
+  if (item.c[4]) $("feedback").append(` · ${item.c[4]}`);
   $("check").textContent = "Next";
   $("override").hidden = true;
   store.set("game", game);
